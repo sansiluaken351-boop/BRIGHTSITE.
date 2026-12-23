@@ -1,0 +1,63 @@
+{
+  "name": "orbit-ai",
+  "version": "1.0.0",
+  "description": "Orbit AI desktop assistant",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "pdf-parse": "^2.4.5"
+  },
+  "build": {
+    "appId": "com.orbit.ai",
+    "productName": "Orbit AI",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**/*",
+      "!node_modules/.cache/**/*"
+    ],
+    "win": {
+      "icon": "orbit-icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Orbit AI",
+      "artifactName": "Orbit-AI-Setup-${version}-${arch}.exe"
+    },
+    "portable": {
+      "artifactName": "Orbit-AI-Portable-${version}-${arch}.exe"
+    }
+  }
+}
